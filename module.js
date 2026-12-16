@@ -151,8 +151,11 @@
         };
       };
 
-      $scope.performSearchHome = function () {
+      $scope.performSearchHome = function (any) {
         var searchParams = angular.extend({}, $scope.searchHomeParams);
+        if (angular.isDefined(any)) {
+          searchParams.any = any || null;
+        }
         if (!$scope.searchHomeParams.geometry) {
           delete searchParams.geometry;
         }
