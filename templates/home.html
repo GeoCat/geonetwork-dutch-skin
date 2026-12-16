@@ -36,6 +36,7 @@
           <div class="form-group">
             <label for="anyHome" data-translate="">SearchAny</label>
             <input
+              id="anyHome"
               type="text"
               role="combobox"
               class="form-control input-lg"
@@ -44,7 +45,6 @@
               data-ng-model="searchHomeParams.any"
               data-ng-model-options="modelOptions"
               placeholder="{{'anyPlaceHolder' | translate}}"
-              aria-label="{{'anyPlaceHolder' | translate}}"
               data-ng-keyup="$event.keyCode == 13 && goToSearch($event.target.value)"
               data-typeahead="md.label as md.label for md in getAnySuggestions($viewValue, searchObj)"
               data-typeahead-template-url="../../catalog/templates/gn-typeahead-match.html"
@@ -76,16 +76,15 @@
 
         <div class="col-md-2 gn-nopadding-left gn-nopadding-right">
           <div class="form-group" style="margin-top: 27px">
-            <a
-              class="btn btn-primary btn-block"
+            <button
               type="button"
-              href=""
+              class="btn btn-primary btn-block"
               data-ng-disabled="searchInfo.hits.total.value == 0"
               data-ng-click="performSearchHome()"
             >
               <i class="fa fa-search"></i>
               <span data-translate="">search</span>
-            </a>
+            </button>
           </div>
         </div>
       </div>
